@@ -443,22 +443,26 @@
             </div>
           </article>
 
-          <!-- COMING SOON — 5718 Sherman St, Houston TX 77011 (no detail page yet; card opens the "Notify Me" form) -->
-          <article id="prop-5718-sherman-st" class="property-card property-card--unavailable property-card--coming-soon" data-type="single-family" data-status="coming-soon">
+          <!-- NOW LEASING — 5718 Sherman St, Unit A, Houston TX 77011 -->
+          <article id="prop-5718-sherman-st" class="property-card" data-beds="1" data-rent="925" data-type="multifamily" data-status="now-leasing">
             <div class="property-card__media">
-              <button type="button" class="property-card__media-link property-card__notify-trigger" data-notify="5718-sherman-st" aria-label="5718 Sherman St, Houston TX: coming soon. Get notified when it opens">
-                <img src="/assets/images/properties/5718-sherman-st/01.jpg"
-                     alt="Front exterior and covered brick porch of the home at 5718 Sherman St, Houston TX"
+              <a class="property-card__media-link" href="/properties/5718-sherman-st" aria-label="View details for 5718 Sherman St, Unit A, Houston TX, now leasing">
+                <img src="/assets/images/properties/5718-sherman-st/01.jpg" data-slides="/assets/images/properties/5718-sherman-st/03.jpg,/assets/images/properties/5718-sherman-st/04.jpg,/assets/images/properties/5718-sherman-st/06.jpg,/assets/images/properties/5718-sherman-st/02.jpg,/assets/images/properties/5718-sherman-st/05.jpg"
+                     alt="Exterior of 1-bedroom apartment at 5718 Sherman St, Unit A, Houston TX"
                      loading="lazy" width="800" height="500">
-              </button>
-              <span class="property-card__badge property-card__badge--coming-soon">Coming Soon</span>
+              </a>
+              <span class="property-card__badge property-card__badge--now-leasing">Now Leasing</span>
             </div>
             <div class="property-card__body">
-              <p class="property-card__address">5718 Sherman St<br>Houston, TX 77011</p>
-              <p class="property-card__rent">TBD<span> / month</span></p>
-              <div class="property-card__specs"><span>Details <strong>TBD</strong></span></div>
-              <p class="property-card__meta">Single-Family | East End Houston</p>
-              <button type="button" class="btn btn--primary property-card__cta property-card__notify-trigger" data-notify="5718-sherman-st">Notify Me If It Reopens</button>
+              <p class="property-card__address">5718 Sherman St, Unit A<br>Houston, TX 77011</p>
+              <p class="property-card__rent">$925<span> / month</span></p>
+              <div class="property-card__specs">
+                <span><strong>1</strong> bd</span>
+                <span><strong>1</strong> ba</span>
+                <span><strong>900</strong> sqft</span>
+              </div>
+              <p class="property-card__meta">Apartment | East End | Washer &amp; Dryer Included</p>
+              <a class="btn btn--primary property-card__cta" href="/properties/5718-sherman-st">View Details</a>
             </div>
           </article>
 
@@ -865,8 +869,7 @@
         var PROPS = {
           '8515-echo-creek-lane': { name: '8515 Echo Creek Lane', tag: 'Echo Creek Ln', address: '8515 Echo Creek Lane, San Antonio TX 78240', status: 'occupied' },
           '4106-robertson-st':    { name: '4106 Robertson St',    tag: 'Robertson St',  address: '4106 Robertson St, Houston TX 77009',     status: 'occupied' },
-          '10002-wilma-ln':       { name: '10002 Wilma Ln',       tag: 'Wilma Ln',      address: '10002 Wilma Ln, Beach City TX 77523',     status: 'sold' },
-          '5718-sherman-st':      { name: '5718 Sherman St',      tag: 'Sherman St',    address: '5718 Sherman St, Houston TX 77011',       status: 'coming-soon' }
+          '10002-wilma-ln':       { name: '10002 Wilma Ln',       tag: 'Wilma Ln',      address: '10002 Wilma Ln, Beach City TX 77523',     status: 'sold' }
         };
         function cfgFor(slug) {
           var p = PROPS[slug];
