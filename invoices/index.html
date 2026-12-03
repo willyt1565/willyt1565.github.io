@@ -5,18 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Newera Invoice Generator</title>
-  <meta http-equiv="refresh" content="0; url=https://script.google.com/a/macros/newerapm.com/s/AKfycbx3gWHi8E0dR7Jj37KbtALoT84FX40lKIIowc998NhkYKxUO0lJV_vLSJojvyZV6hns/exec">
-  <script>
-    // Keep ?inv=NEPM-... so links to a specific invoice still work
-    location.replace('https://script.google.com/a/macros/newerapm.com/s/AKfycbx3gWHi8E0dR7Jj37KbtALoT84FX40lKIIowc998NhkYKxUO0lJV_vLSJojvyZV6hns/exec' + location.search);
-  </script>
   <style>
-    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-           font-family: Arial, Helvetica, sans-serif; background: #f4f5f7; color: #1f2a44; }
-    a { color: #1f2a44; }
+    html, body { margin: 0; height: 100%; background: #ffffff; font-family: Arial, Helvetica, sans-serif; }
+    iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+    #help { display: none; position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
+            background: #1e3b8b; color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 14px;
+            box-shadow: 0 4px 14px rgba(0,0,0,.2); z-index: 2; }
+    #help a { color: #fff; font-weight: bold; }
   </style>
 </head>
 <body>
-  <p>Opening the Newera Invoice Generator&hellip; <a href="https://script.google.com/a/macros/newerapm.com/s/AKfycbx3gWHi8E0dR7Jj37KbtALoT84FX40lKIIowc998NhkYKxUO0lJV_vLSJojvyZV6hns/exec">Continue</a></p>
+  <!-- The app is shown inside this page, so the address bar keeps showing newerapm.com/invoices -->
+  <iframe id="app" title="Newera Invoice Generator" allow="clipboard-write"></iframe>
+  <div id="help">Not loading? <a id="direct" href="#" target="_top">Open the Invoice Generator directly</a></div>
+  <script>
+    var APP = 'https://script.google.com/a/macros/newerapm.com/s/AKfycbx3gWHi8E0dR7Jj37KbtALoT84FX40lKIIowc998NhkYKxUO0lJV_vLSJojvyZV6hns/exec';
+    var url = APP + location.search;   // keeps ?inv=... links working
+    var frame = document.getElementById('app');
+    var loaded = false;
+    frame.addEventListener('load', function () { loaded = true; });
+    frame.src = url;
+    document.getElementById('direct').href = url;
+    // If the app hasn't loaded after 10 seconds (for example a browser that blocks Google sign-in inside a page), offer the direct link
+    setTimeout(function () { if (!loaded) document.getElementById('help').style.display = 'block'; }, 10000);
+  </script>
 </body>
 </html>
