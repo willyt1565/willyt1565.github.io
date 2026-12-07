@@ -4,7 +4,7 @@
    so nothing needs to be removed on Jan 1. Visitors can close it. */
 (function () {
   var ENDS = Date.UTC(2027, 0, 1, 6, 0, 0); // Jan 1 2027, 12:00 AM Central
-  var LINK = '/vip-pricing/';
+  var LINK = '/holiday-promo/';
   var KEY = 'newera-vip-bar-closed';
 
   if (Date.now() >= ENDS) return;
