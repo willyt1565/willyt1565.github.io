@@ -4,30 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Newera Task Tracker</title>
-  <style>
-    html, body { margin: 0; height: 100%; background: #ffffff; font-family: Arial, Helvetica, sans-serif; }
-    iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
-    #help { display: none; position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
-            background: #1e3b8b; color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 14px;
-            box-shadow: 0 4px 14px rgba(0,0,0,.2); z-index: 2; }
-    #help a { color: #fff; font-weight: bold; }
-  </style>
+  <title>Newera Workspace</title>
+  <!-- The Task Tracker is now the Newera Workspace at /app. Old links (including ?view=… and ?p=… from emails) keep working. -->
+  <script>location.replace('/app/' + location.search + location.hash);</script>
 </head>
-<body>
-  <!-- The app is shown inside this page, so the address bar keeps showing newerapm.com/tasks -->
-  <iframe id="app" title="Newera Task Tracker" allow="clipboard-write"></iframe>
-  <div id="help">Not loading? <a id="direct" href="#" target="_top">Open the Task Tracker directly</a></div>
-  <script>
-    var APP = 'https://script.google.com/a/macros/newerapm.com/s/AKfycbzJXIx5Y9lZkFDAFLFDnOIfPyy2Z6P7lekYlbaB4T-e-5X7qAciuMRjZYZXrzjSK-9M/exec';
-    var url = APP + location.search;   // keeps ?view=... and ?p=... links working
-    var frame = document.getElementById('app');
-    var loaded = false;
-    frame.addEventListener('load', function () { loaded = true; });
-    frame.src = url;
-    document.getElementById('direct').href = url;
-    // If the app hasn't loaded after 10 seconds (for example a browser that blocks Google sign-in inside a page), offer the direct link
-    setTimeout(function () { if (!loaded) document.getElementById('help').style.display = 'block'; }, 10000);
-  </script>
+<body style="font-family:Arial,sans-serif;padding:40px;color:#344054">
+  The Task Tracker is now the <a href="/app/">Newera Workspace</a>.
 </body>
 </html>

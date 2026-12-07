@@ -8,104 +8,63 @@
   <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
   <link rel="icon" type="image/x-icon" href="/assets/brand/favicon.ico">
   <style>
-    :root { --navy:#152c6b; --navy2:#1e3b8b; --gold:#CDA434; --bar:46px; }
-    * { box-sizing:border-box; }
-    html, body { margin:0; height:100%; background:#f6f7fa; font-family:Inter, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; }
-    .hub { position:fixed; top:0; left:0; right:0; height:var(--bar); background:var(--navy); color:#fff; display:flex; align-items:center; gap:18px; padding:0 16px; z-index:5; }
-    .hub-brand { display:flex; align-items:center; gap:8px; font-weight:700; font-size:14px; letter-spacing:.02em; white-space:nowrap; color:#fff; text-decoration:none; }
-    .hub-brand img { width:22px; height:22px; border-radius:5px; background:#fff; padding:2px; }
-    .hub-brand span { color:var(--gold); font-weight:600; }
-    .tabs { display:flex; height:100%; gap:2px; overflow-x:auto; scrollbar-width:none; }
-    .tabs::-webkit-scrollbar { display:none; }
-    .tab { appearance:none; border:0; background:none; color:#c9d3ef; font:inherit; font-size:14px; font-weight:500; padding:0 14px; height:100%; cursor:pointer; position:relative; white-space:nowrap; display:flex; align-items:center; gap:7px; }
-    .tab svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-    .tab:hover { color:#fff; }
-    .tab[aria-selected=true] { color:#fff; font-weight:600; }
-    .tab[aria-selected=true]::after { content:''; position:absolute; left:10px; right:10px; bottom:0; height:3px; border-radius:3px 3px 0 0; background:var(--gold); }
-    .tab:focus-visible, .direct:focus-visible { outline:2px solid var(--gold); outline-offset:-2px; }
-    .direct { margin-left:auto; color:#c9d3ef; font-size:12.5px; text-decoration:none; white-space:nowrap; padding:6px 8px; border-radius:6px; }
-    .direct:hover { color:#fff; background:rgba(255,255,255,.08); }
-    .frames { position:fixed; top:var(--bar); left:0; right:0; bottom:0; }
-    .frames iframe { position:absolute; inset:0; width:100%; height:100%; border:0; display:block; background:#fff; }
-    .frames iframe[hidden] { display:none; }
-    #help { display:none; position:fixed; left:50%; bottom:16px; transform:translateX(-50%); background:var(--navy2); color:#fff; padding:10px 16px; border-radius:8px; font-size:14px; box-shadow:0 4px 14px rgba(0,0,0,.2); z-index:6; }
-    #help a { color:#fff; font-weight:bold; }
-    @media (max-width:560px) {
-      .hub { gap:8px; padding:0 10px; }
-      .hub-brand b, .hub-brand span { display:none; }
-      .tab { padding:0 10px; }
-      .tab svg { display:none; }
-      .direct { display:none; }
-    }
+    html, body { margin: 0; height: 100%; background: #f6f7fa; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; }
+    iframe { position: fixed; border: 0; display: block; background: #fff; }
+    #ws { inset: 0; width: 100%; height: 100%; }
+    .side-app { left: 248px; top: 0; right: 0; bottom: 0; width: auto; height: auto; z-index: 2; }
+    .side-app[hidden] { display: none; }
+    #help { display: none; position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); background: #1e3b8b; color: #fff;
+            padding: 10px 16px; border-radius: 8px; font-size: 14px; box-shadow: 0 4px 14px rgba(0,0,0,.2); z-index: 5; }
+    #help a { color: #fff; font-weight: bold; }
   </style>
 </head>
 <body>
-  <!-- One front door for Newera's internal apps. Each app opens below the bar and stays loaded, so switching back is instant. -->
-  <header class="hub">
-    <a class="hub-brand" href="/app" aria-label="Newera Workspace home"><img src="/assets/brand/favicon.svg" alt=""><b>NEWERA</b> <span>Workspace</span></a>
-    <nav class="tabs" role="tablist" aria-label="Apps" id="tabs"></nav>
-    <a class="direct" id="direct" href="#" target="_blank" rel="noopener">Open in new tab &#8599;</a>
-  </header>
-  <main class="frames" id="frames"></main>
-  <div id="help">Not loading? <a id="helpLink" href="#" target="_top">Open it directly</a></div>
+  <!--
+    Newera Workspace. The Workspace (Home, Inbox, Properties, Tasks, Settings and the side menu) runs in the main frame.
+    Leads and Invoices are their own apps: Google won't load them inside the Workspace, so this page shows them
+    in the content area beside the Workspace's side menu when the Workspace asks for them.
+  -->
+  <iframe id="ws" title="Newera Workspace" allow="clipboard-write"></iframe>
+  <div id="help">Not loading? <a id="direct" href="#" target="_top">Open the Workspace directly</a></div>
   <script>
-    // To add another app later, add one line here.
-    var APPS = [
-      { id: 'tasks', name: 'Tasks', url: 'https://script.google.com/a/macros/newerapm.com/s/AKfycbzJXIx5Y9lZkFDAFLFDnOIfPyy2Z6P7lekYlbaB4T-e-5X7qAciuMRjZYZXrzjSK-9M/exec',
-        icon: '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>' },
-      { id: 'invoices', name: 'Invoices', url: 'https://script.google.com/a/macros/newerapm.com/s/AKfycbx3gWHi8E0dR7Jj37KbtALoT84FX40lKIIowc998NhkYKxUO0lJV_vLSJojvyZV6hns/exec',
-        icon: '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/>' },
-      { id: 'leads', name: 'Leads', url: 'https://script.google.com/a/macros/newerapm.com/s/AKfycbwbZPBXqOVQgQWv9W_dF5WOw7dBHMvII-uQTBgc1fH2gxRIvoYSO0MrEDpN1537lsXf/exec',
-        icon: '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M17 11l2 2 4-4"/>' }
-    ];
-    var tabs = document.getElementById('tabs'), frames = document.getElementById('frames');
-    var loaded = {}, timer = null, current = null;
+    var WS = 'https://script.google.com/a/macros/newerapm.com/s/AKfycbzJXIx5Y9lZkFDAFLFDnOIfPyy2Z6P7lekYlbaB4T-e-5X7qAciuMRjZYZXrzjSK-9M/exec';
+    var APPS = {
+      leads: { name: 'Leads', url: 'https://script.google.com/a/macros/newerapm.com/s/AKfycbwbZPBXqOVQgQWv9W_dF5WOw7dBHMvII-uQTBgc1fH2gxRIvoYSO0MrEDpN1537lsXf/exec' },
+      invoices: { name: 'Invoices', url: 'https://script.google.com/a/macros/newerapm.com/s/AKfycbx3gWHi8E0dR7Jj37KbtALoT84FX40lKIIowc998NhkYKxUO0lJV_vLSJojvyZV6hns/exec' }
+    };
 
-    APPS.forEach(function (a) {
-      var b = document.createElement('button');
-      b.className = 'tab'; b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'tab-' + a.id;
-      b.setAttribute('aria-selected', 'false');
-      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + a.icon + '</svg>' + a.name;
-      b.addEventListener('click', function () { show(a.id, true); });
-      tabs.appendChild(b);
+    // Links keep working: newerapm.com/app/?view=property&p=P-0002, /app/#invoices, /app/?inv=NEPM-2026-001
+    var q = location.search.replace(/^\?/, '');
+    var hash = location.hash.replace('#', '');
+    if (/^inv=/.test(q)) q = 'view=invoices&' + q;
+    if (hash && !/(^|&)view=/.test(q)) q = 'view=' + encodeURIComponent(hash) + (q ? '&' + q : '');
+    var wsUrl = WS + '?hub=1' + (q ? '&' + q : '');
+    var ws = document.getElementById('ws'), loaded = false;
+    ws.addEventListener('load', function () { loaded = true; });
+    ws.src = wsUrl;
+    document.getElementById('direct').href = WS + (q ? '?' + q : '');
+    setTimeout(function () { if (!loaded) document.getElementById('help').style.display = 'block'; }, 12000);
+
+    // The Workspace says which app to show (or none) and where its content area is
+    var frames = {};
+    window.addEventListener('message', function (e) {
+      var host = '';
+      try { host = new URL(e.origin).hostname; } catch (err) { return; }
+      if (!/\.googleusercontent\.com$/.test(host)) return;
+      var d = e.data || {};
+      if (d.nw !== true) return;
+      Object.keys(APPS).forEach(function (k) { if (frames[k]) frames[k].hidden = k !== d.show; });
+      if (!d.show || !APPS[d.show]) return;
+      var f = frames[d.show];
+      if (!f) {
+        f = frames[d.show] = document.createElement('iframe');
+        f.className = 'side-app'; f.title = 'Newera ' + APPS[d.show].name; f.setAttribute('allow', 'clipboard-write');
+        f.src = APPS[d.show].url + (d.query || '');
+        document.body.appendChild(f);
+      } else if (d.query) f.src = APPS[d.show].url + d.query;
+      f.hidden = false;
+      if (d.rect) { f.style.left = d.rect.left + 'px'; f.style.top = d.rect.top + 'px'; f.style.bottom = d.rect.bottom + 'px'; }
     });
-
-    function appUrl(a, query) { return a.url + (query || ''); }
-
-    function show(id, push, query) {
-      var a = APPS.filter(function (x) { return x.id === id; })[0] || APPS[0];
-      current = a.id;
-      APPS.forEach(function (x) {
-        document.getElementById('tab-' + x.id).setAttribute('aria-selected', String(x.id === a.id));
-        var f = document.getElementById('f-' + x.id);
-        if (f) f.hidden = x.id !== a.id;
-      });
-      var f = document.getElementById('f-' + a.id);
-      if (!f) {   // each app is loaded the first time it's opened, then kept
-        f = document.createElement('iframe');
-        f.id = 'f-' + a.id; f.title = 'Newera ' + a.name; f.setAttribute('allow', 'clipboard-write');
-        f.addEventListener('load', function () { loaded[a.id] = true; if (current === a.id) document.getElementById('help').style.display = 'none'; });
-        f.src = appUrl(a, query);
-        frames.appendChild(f);
-      }
-      var direct = appUrl(a, query);
-      document.getElementById('direct').href = direct;
-      document.getElementById('helpLink').href = direct;
-      document.getElementById('helpLink').textContent = 'Open ' + a.name + ' directly';
-      document.getElementById('help').style.display = 'none';
-      clearTimeout(timer);
-      timer = setTimeout(function () { if (!loaded[a.id] && current === a.id) document.getElementById('help').style.display = 'block'; }, 10000);
-      document.title = a.name + ' · Newera Workspace';
-      try { localStorage.setItem('nwApp', a.id); } catch (e) {}
-      if (push) { try { history.replaceState(null, '', location.pathname + '#' + a.id); } catch (e) {} }
-    }
-
-    // Start on the app in the link (#tasks, #invoices, #leads), else the last one used, else Tasks.
-    // Any ?query in the link (for example ?view=property&p=P-0002) is passed to that app.
-    var start = (location.hash || '').replace('#', '');
-    if (!start) { try { start = localStorage.getItem('nwApp') || ''; } catch (e) {} }
-    show(start || 'tasks', false, location.search);
-    window.addEventListener('hashchange', function () { show(location.hash.replace('#', ''), false); });
   </script>
 </body>
 </html>
